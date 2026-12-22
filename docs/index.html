@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Беклог ідей</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ff7dbf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ідеї">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ef,#1c1416);--ink:light-dark(#1c1416,#fff8ef);--mut:light-dark(#6d5f63,#bfb0b4);--line:light-dark(#1c1416,#8a787e);--soft:light-dark(#ffe3f1,#3a2530);--field:light-dark(#ffffff,#2a1f23);--pink:#ff7dbf;--lime:#dcf26a;--dark:#1c1416;--err:light-dark(#a3123f,#ff9fc4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:auto}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<style>
+.cap{background:var(--pink);color:var(--dark);padding:calc(18px + env(safe-area-inset-top)) 16px 22px}
+.cap h1{font-size:28px;line-height:1.1;font-weight:600;margin:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.top svg{width:40px;height:40px;flex:none;shape-rendering:crispEdges}
+.cap textarea,.cap input[type=text]{width:100%;background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:20px;padding:14px 16px;display:block}
+.cap textarea{min-height:124px;resize:vertical;font-size:18px;line-height:1.4}
+#mic{display:inline-flex;align-items:center;gap:8px;margin-top:10px;border:2px solid var(--dark);border-radius:999px;background:transparent;color:var(--dark);padding:6px 18px 6px 14px;font-weight:600}
+#mic[aria-pressed=true]{background:var(--dark);color:var(--lime)}
+#hear{margin:8px 0 0;font-size:15px}
+.cap ::placeholder{color:#75666b;opacity:1}
+.cap label.l,.cap .l{display:block;font-weight:500;margin:16px 0 8px}
+.seg{display:grid;grid-template-columns:1fr 1.2fr 1.1fr;border:2px solid var(--dark);border-radius:999px;overflow:hidden;background:#fff}
+.seg button{border:0;background:none;color:var(--dark);padding:8px 4px;font-size:15px;line-height:1.15}
+.seg button+button{border-left:2px solid var(--dark)}
+.seg [aria-pressed=true],.chips [aria-pressed=true]{background:var(--dark);color:var(--lime);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid var(--dark);border-radius:999px;background:transparent;color:var(--dark);padding:6px 16px;font-size:15px}
+.go{display:grid;grid-template-columns:auto 1fr;gap:10px;margin-top:18px}
+.go label,.go button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;border:2px solid var(--dark);border-radius:999px;padding:0 20px;font-weight:600;cursor:pointer;color:var(--dark)}
+.go button{background:var(--lime);font-size:18px}
+.go button:disabled{background:#ffc4e1;cursor:default}
+.go input{position:absolute;opacity:0;width:1px;height:1px}
+.go label:focus-within{outline:3px solid var(--dark);outline-offset:2px}
+.th{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.th figure{margin:0;position:relative}
+.th img{width:76px;height:96px;object-fit:cover;border:2px solid var(--dark);border-radius:12px;display:block}
+.th button{position:absolute;top:-8px;right:-8px;width:44px;min-height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.th button span{width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;line-height:25px;font-size:18px}
+#msg{margin:12px 0 0;font-weight:500;min-height:24px}
+</style>
+<section class="cap">
+  <div class="top"><h1>Беклог ідей</h1><svg viewBox="0 0 8 8" aria-hidden="true"><path fill="#1c1416" d="M3 0h2v1H3zM2 1h1v1H2zM5 1h1v1H5zM1 2h1v2H1zM6 2h1v2H6zM2 4h1v1H2zM5 4h1v1H5zM3 5h2v3H3z"/><path fill="#dcf26a" d="M3 1h2v1H3zM2 2h4v2H2zM3 4h2v1H3z"/><path fill="#fff8ef" d="M3 2h1v1H3z"/></svg></div>
+  <textarea id="text" aria-label="Ідея або посилання" placeholder="Думка, тема або посилання з Інстаграму чи Телеграму"></textarea>
+  <button type="button" id="mic" aria-pressed="false"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span id="micText">Надиктувати</span></button>
+  <p id="hear" role="status" hidden></p>
+  <div class="l" id="kl">Що це</div>
+  <div class="seg" id="kind" role="group" aria-labelledby="kl">
+    <button type="button" data-v="topic">Тема</button><button type="button" data-v="ref">Оформлення</button><button type="button" data-v="both">Тема + оформлення</button>
+  </div>
+  <div id="noteBox" hidden><label class="l" for="note">Що подобається в оформленні</label>
+  <input type="text" id="note" placeholder="Шрифт, колаж, світло, структура" autocomplete="off"></div>
+  <div class="l" id="fl">Для чого, якщо вже знаєш</div>
+  <div class="chips" id="fmt" role="group" aria-labelledby="fl">
+    <button type="button" data-v="reel">Рілз</button><button type="button" data-v="car">Карусель</button><button type="button" data-v="tg">Телеграм</button><button type="button" data-v="st">Сторіз</button>
+  </div>
+  <div class="th" id="thumbs"></div>
+  <div class="go"><label id="addPic"><input type="file" id="pics" accept="image/*" multiple>Скрін</label><button type="button" id="save">Зберегти</button></div>
+  <p id="msg" role="status"></p>
+</section>
+
+<style>
+.sync{background:var(--soft);padding:14px 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sync p{margin:0;flex:1 1 200px;font-size:15px}
+.sync button,.more{border:2px solid var(--line);border-radius:999px;background:var(--field);padding:6px 18px;font-weight:600}
+.list{padding:20px 16px calc(60px + env(safe-area-inset-bottom))}
+.bar{display:flex;gap:8px;margin-bottom:6px}
+.bar input,.bar select{border:2px solid var(--line);background:var(--field);border-radius:999px;padding:8px 16px;min-height:44px}
+.bar input{flex:1}.bar select{flex:none;max-width:46%}
+#items{list-style:none;margin:0;padding:0}
+#items li{padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 30%,transparent)}
+#items .t{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:17px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+#items li.open .t{display:block}
+#items .n{margin:6px 0 0;color:var(--mut)}
+#items .m{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;margin-top:8px;font-size:14px;color:var(--mut)}
+#items .k{background:var(--lime);color:var(--dark);border-radius:6px;padding:1px 8px;font-weight:500}
+#items .k.ref{background:var(--pink)}
+#items .e{color:var(--err);margin:6px 0 0;font-size:14px}
+#items a,#items .m button{color:var(--ink);font-weight:500;text-underline-offset:3px}
+#items .m a{display:inline-flex;align-items:center;min-height:44px}
+#items .m button{background:none;border:0;padding:0 2px;text-decoration:underline}
+#items .lk{display:block;padding:8px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#items .p{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
+#items .p img{height:120px;border-radius:10px;border:1px solid var(--line);display:block}
+.empty{color:var(--mut);padding:28px 0;margin:0}
+</style>
+<section class="sync" id="sync"><p id="syncText" role="status"></p><button type="button" id="push" hidden>Відправити</button></section>
+<section class="list">
+  <div class="bar"><input type="search" id="q" placeholder="Знайти" aria-label="Знайти"><select id="filter" aria-label="Показати"><option value="all">Усе</option><option value="topic">Теми</option><option value="ref">Оформлення</option><option value="wait">Чекають відправки</option></select></div>
+  <ul id="items"></ul><p class="empty" id="empty" hidden></p><button type="button" class="foot" id="cfgBtn">Підключення</button>
+</section>
+
+<style>
+#setup{border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;background:var(--pink);color:var(--dark);overflow:auto}
+#setup form{max-width:520px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 20px 40px}
+#setup h2{font-size:28px;line-height:1.1;font-weight:600;margin:0 0 12px}
+#setup p{margin:0 0 8px}
+#setup label{display:block;font-weight:500;margin:20px 0 8px}
+#setup input{width:100%;background:#fff;color:var(--dark);border:2px solid var(--dark);border-radius:16px;padding:12px 14px}
+#setup .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+#setup button{border:2px solid var(--dark);border-radius:999px;background:transparent;color:var(--dark);padding:8px 20px;font-weight:600}
+#setup button[type=submit]{background:var(--lime);flex:1}
+#setErr{min-height:24px;margin-top:14px;font-weight:500}
+.foot{border:0;background:none;color:var(--mut);text-decoration:underline;text-underline-offset:3px;padding:0;margin-top:20px}
+</style>
+<dialog id="setup" aria-labelledby="setT"><form id="setForm">
+  <h2 id="setT">Підключення</h2>
+  <p>Це потрібно один раз на кожному пристрої.</p>
+  <div id="apiBox"><label for="api">Адреса функції Supabase</label><input id="api" type="url" required placeholder="https://….supabase.co/functions/v1/ideas" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+  <label for="key">Ключ застосунку</label><input id="key" type="password" required minlength="16" autocomplete="current-password">
+  <p id="setErr" role="alert"></p>
+  <div class="row"><button type="submit" id="setGo">Підключити</button><button type="button" id="gen">Придумати ключ</button><button type="button" id="setX" hidden>Скасувати</button></div>
+</form></dialog>
+</main>
+
+<script>
+{
+// Адресу функції можна вписати тут, тоді на пристроях треба вводити лише ключ.
+const API_DEFAULT="https://visnmwtjpreeaesgdcmz.supabase.co/functions/v1/ideas";
+const $=i=>document.getElementById(i), KEY="ideas-draft-v1", CONF="ideas-conf-v1", SEEN="ideas-seen-v1";
+const KIND={topic:"Тема",ref:"Оформлення",both:"Тема + оформлення"};
+const FMT={reel:"Рілз",car:"Карусель",tg:"Телеграм",st:"Сторіз"};
+const TYPE={"Reels":"Рілз","Instagram Post":"Карусель","Telegram post":"Телеграм","Stories":"Сторіз"};
+const URL_RE=/https?:\/\/[^\s<>"]+/g;
+const get=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}}, put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let conf={api:API_DEFAULT,key:"",...get(CONF,{})};if(API_DEFAULT)conf.api=API_DEFAULT;
+let rows=get(SEEN,[]),box=[],files=[],loaded=false,busy=false,sending=false,manual=false,editId=null,notice="";
+let d={text:"",note:"",kind:"topic",fmt:""};
+
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const links=s=>[...new Set((s.match(URL_RE)||[]).map(u=>u.replace(/[).,;!]+$/,"")))];
+const bare=s=>s.replace(URL_RE," ").replace(/[ \t]+/g," ").trim();
+const guess=()=>{const u=links(d.text).length||files.length,t=bare(d.text);return u?(t?"both":"ref"):"topic"};
+const keep=()=>put(KEY,editId?null:{...d,manual});
+const say=t=>{$("msg").textContent=t};
+
+// Черга на пристрої: запис лежить тут, доки Notion не підтвердить.
+const dbp=new Promise((ok,no)=>{const r=indexedDB.open("ideas",1);r.onupgradeneeded=()=>r.result.createObjectStore("box",{keyPath:"id"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const store=async(mode,f)=>{const db=await dbp;return new Promise((ok,no)=>{const t=db.transaction("box",mode),q=f(t.objectStore("box"));t.oncomplete=()=>ok(q.result);t.onerror=t.onabort=()=>no(t.error)})};
+const boxPut=x=>store("readwrite",s=>s.put(x)), boxDel=id=>store("readwrite",s=>s.delete(id));
+const boxLoad=async()=>{box=(await store("readonly",s=>s.getAll())).sort((a,b)=>b.at-a.at)};
+
+async function call(method,body,c=conf){
+  let r;
+  try{r=await fetch(c.api,{method,headers:{"x-app-key":c.key,...(body?{"Content-Type":"application/json"}:{})},body:body&&JSON.stringify(body),signal:AbortSignal.timeout?.(60000)})}
+  catch{throw{code:"net",message:"Немає зв'язку. Запис лежить тут і піде пізніше."}}
+  const j=await r.json().catch(()=>null);
+  if(!r.ok||!j)throw{code:j?.error||"http",status:r.status,message:j?.message||"Сервер не відповів як слід ("+r.status+")."};
+  return j;
+}
+
+function form(){
+  if(!manual)d.kind=guess();
+  for(const b of $("kind").children)b.setAttribute("aria-pressed",b.dataset.v===d.kind);
+  for(const b of $("fmt").children)b.setAttribute("aria-pressed",b.dataset.v===d.fmt);
+  $("noteBox").hidden=d.kind==="topic";
+  $("save").disabled=busy||!(d.text.trim()||files.length||(d.kind!=="topic"&&d.note.trim()));
+  $("save").textContent=busy?"Зберігаю…":editId?"Зберегти зміни":"Зберегти";
+}
+function thumbs(){
+  $("thumbs").replaceChildren(...files.map((f,i)=>{const g=el("figure"),im=el("img"),b=el("button");im.src=f;im.alt="Скрін "+(i+1);b.type="button";b.setAttribute("aria-label","Прибрати скрін "+(i+1));b.append(el("span","","×"));b.onclick=()=>{files.splice(i,1);thumbs();form()};g.append(im,b);return g}));
+}
+function reset(){files=[];d={text:"",note:"",kind:"topic",fmt:""};manual=false;editId=null;$("text").value=$("note").value="";thumbs();form();keep()}
+async function shrink(file){
+  const im=new Image(),u=URL.createObjectURL(file);
+  try{im.src=u;await im.decode();const k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.84)}
+  finally{URL.revokeObjectURL(u)}
+}
+async function addFiles(list){
+  say("");
+  for(const f of list){if(!f.type.startsWith("image/"))continue;if(files.length>=8){say("Не більше 8 скрінів за раз.");break}try{files.push(await shrink(f))}catch{say("Цей скрін не вдалося прочитати. Спробуй PNG або JPEG.")}}
+  thumbs();form();
+}
+async function save(){
+  if(busy)return;
+  stopTalk();
+  busy=true;form();
+  const old=editId&&box.find(x=>x.id===editId);
+  const x={id:old?.id||Date.now().toString(36)+Math.random().toString(36).slice(2,8),at:old?.at||Date.now(),text:d.text.trim(),note:d.kind==="topic"?"":d.note.trim(),kind:d.kind,fmt:d.fmt,images:[...files]};
+  try{await boxPut(x);await boxLoad();reset();say("Збережено")}
+  catch{say("Не збереглося на телефоні. Текст лишився тут, спробуй ще раз.");busy=false;form();return}
+  busy=false;form();list();flush();
+}
+async function flush(){
+  if(sending||!conf.key||!box.length)return;
+  sending=true;notice="";status();
+  for(const x of [...box].reverse()){
+    if(x.id===editId)continue;
+    try{
+      if(!x.tried)await boxPut({...x,tried:1});
+      const r=await call("POST",{text:x.text,note:x.note,kind:x.kind,fmt:x.fmt,images:x.images,retry:!!x.tried});
+      await boxDel(x.id);
+      rows=[{id:r.url,title:r.title,url:r.url,link:links(x.text)[0]||"",fmt:FMT[x.fmt]||"",at:new Date().toISOString()},...rows];put(SEEN,rows.slice(0,60));
+      if($("msg").textContent==="Збережено")say("Збережено в Notion");
+    }catch(e){notice=e.message||"Не вдалося відправити.";
+      if(e.code==="key")openSetup(e.message);
+      if(["bad_image","big_image","many_images","notion_error","empty"].includes(e.code)){await boxPut({...x,tried:1,err:e.message});continue}
+      break}
+  }
+  await boxLoad();sending=false;status();list();
+}
+async function refresh(){
+  if(!conf.key)return;
+  try{const j=await call("GET");rows=j.items.map(r=>({...r,fmt:TYPE[r.type]||""}));put(SEEN,rows);loaded=true;if(!box.length)notice=""}
+  catch(e){if(e.code==="key")openSetup(e.message);else if(e.code!=="net")notice=e.message}
+  status();list();
+}
+function status(){
+  $("sync").hidden=!box.length&&!notice&&!sending;
+  $("syncText").textContent=sending?"Відправляю в Notion…":notice||"Чекають відправки: "+box.length;
+  $("push").hidden=sending||!box.length;
+}
+const ago=t=>new Date(t).toLocaleDateString("uk",{day:"numeric",month:"short"});
+function item(r){
+  const li=el("li"),wait=!!r.kind,ref=wait?r.kind==="ref":r.title.startsWith("[реф]");
+  const title=wait?(bare(r.text)||r.note||(r.images.length?"Скрін":"")):r.title.replace(/^\[реф\]\s*/,"");
+  if(title)li.append(el("p","t",title));
+  const u=wait?links(r.text)[0]:r.link;
+  if(u&&/^https?:\/\//.test(u)){const a=el("a","lk",u.replace(/^https?:\/\/(www\.)?/,""));a.href=u;a.target="_blank";a.rel="noopener";li.append(a)}
+  if(wait&&r.images.length){const p=el("div","p");r.images.forEach((s,i)=>{const im=el("img");im.src=s;im.alt="Скрін "+(i+1);p.append(im)});li.append(p)}
+  if(r.err)li.append(el("p","e",r.err));
+  const m=el("div","m");
+  m.append(el("span","k"+(ref?" ref":""),wait?KIND[r.kind]:ref?"Оформлення":"Тема"));
+  const f=wait?FMT[r.fmt]:r.fmt;if(f)m.append(el("span","",f));
+  m.append(el("span","",ago(r.at)));
+  if(!wait&&String(r.url).startsWith("https://")){const a=el("a","","Відкрити в Notion");a.href=r.url;a.target="_blank";a.rel="noopener";m.append(a)}
+  if(wait&&!sending){
+    const act=(t,fn)=>{const b=el("button","",t);b.type="button";b.onclick=fn;m.append(b);return b};
+    act("Змінити",()=>{editId=r.id;manual=true;d={text:r.text,note:r.note,kind:r.kind,fmt:r.fmt};files=[...r.images];$("text").value=d.text;$("note").value=d.note;thumbs();form();say("Змінюєш запис, що чекає");scrollTo({top:0});$("text").focus()});
+    let armed=false;const b=act("Видалити",async()=>{if(!armed){armed=true;b.textContent="Точно видалити?";setTimeout(()=>{armed=false;b.textContent="Видалити"},4000);return}await boxDel(r.id);if(editId===r.id)reset();await boxLoad();status();list()});
+  }
+  li.append(m);return li;
+}
+function list(){
+  const q=$("q").value.trim().toLowerCase(),f=$("filter").value;
+  const isRef=r=>r.kind?r.kind!=="topic":r.title.startsWith("[реф]"),isTopic=r=>r.kind?r.kind!=="ref":!r.title.startsWith("[реф]");
+  const all=[...box,...rows],v=all.filter(r=>(f==="all"||(f==="wait"?!!r.kind:f==="topic"?isTopic(r):isRef(r)))&&(!q||[r.text,r.note,r.title,r.link].join(" ").toLowerCase().includes(q)));
+  $("items").replaceChildren(...v.map(item));
+  $("empty").hidden=v.length>0;
+  $("empty").textContent=all.length?"Нічого не знайшлося":loaded||!conf.key?"Тут з'являться твої ідеї й референси":"Відкриваю твої ідеї…";
+}
+
+// Голос: розпізнавання Safari, а де його немає, мікрофон клавіатури.
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,noSR=!SR;
+const hear=t=>{$("hear").textContent=t;$("hear").hidden=!t};
+const mic=on=>{$("mic").setAttribute("aria-pressed",on);$("micText").textContent=on?"Зупинити":"Надиктувати"};
+function byKeyboard(){$("text").focus();hear("Натисни мікрофон на клавіатурі й говори. Мова диктування така, як мова клавіатури.")}
+function stopTalk(){if(rec){const r=rec;rec=null;r.onresult=null;try{r.stop()}catch{}mic(false);hear("")}}
+$("mic").onclick=()=>{
+  if(rec){rec.stop();return}
+  if(noSR){byKeyboard();return}
+  const start=$("text").value.trimEnd(),r=rec=new SR();let failed=false;
+  r.lang="uk-UA";r.interimResults=true;r.continuous=true;
+  r.onresult=e=>{let t="";for(const x of e.results)t+=x[0].transcript;$("text").value=d.text=(start?start+" ":"")+t.trim();form();keep()};
+  r.onerror=e=>{if(["not-allowed","service-not-allowed","language-not-supported","audio-capture"].includes(e.error)){failed=true;noSR=true}else if(e.error!=="aborted"&&e.error!=="no-speech"){failed=true}};
+  r.onend=()=>{if(rec===r)rec=null;mic(false);hear("");if(failed)byKeyboard()};
+  try{r.start();mic(true);hear("Слухаю…")}catch{rec=null;noSR=true;mic(false);byKeyboard()}
+};
+
+$("apiBox").hidden=!!API_DEFAULT;
+function openSetup(err){$("api").value=conf.api;$("key").value=conf.key;$("setErr").textContent=err||"";$("setX").hidden=!conf.key;if(!$("setup").open)$("setup").showModal()}
+$("setup").oncancel=e=>{if(!conf.key)e.preventDefault()};
+$("setX").onclick=()=>$("setup").close();
+$("cfgBtn").onclick=()=>openSetup();
+$("gen").onclick=async()=>{const a=crypto.getRandomValues(new Uint8Array(24)),k=btoa(String.fromCharCode(...a)).replace(/[+/=]/g,"").slice(0,30);$("key").type="text";$("key").value=k;try{await navigator.clipboard.writeText(k);$("setErr").textContent="Ключ скопійовано. Встав його в Supabase як IDEAS_APP_KEY."}catch{$("setErr").textContent="Скопіюй ключ і встав у Supabase як IDEAS_APP_KEY."}};
+$("setForm").onsubmit=async e=>{
+  e.preventDefault();const c={api:$("api").value.trim().replace(/\/+$/,""),key:$("key").value.trim()};
+  if(!c.api.startsWith("https://")&&!/^http:\/\/localhost/.test(c.api)){$("setErr").textContent="Адреса має починатися з https://";return}
+  $("setGo").disabled=true;$("setErr").textContent="Перевіряю…";
+  try{await call("GET",null,c);conf=c;put(CONF,c);$("key").type="password";$("setup").close();await refresh();flush()}
+  catch(x){$("setErr").textContent=x.code==="net"?"Не вдалося з'єднатися. Перевір адресу функції.":x.message}
+  $("setGo").disabled=false;
+};
+
+$("text").oninput=e=>{d.text=e.target.value;say("");form();keep()};
+$("note").oninput=e=>{d.note=e.target.value;form();keep()};
+$("kind").onclick=e=>{const v=e.target.dataset.v;if(v){d.kind=v;manual=true;form();keep()}};
+$("fmt").onclick=e=>{const v=e.target.dataset.v;if(v){d.fmt=d.fmt===v?"":v;form();keep()}};
+$("pics").onchange=async e=>{const l=[...e.target.files];e.target.value="";await addFiles(l)};
+$("text").onpaste=e=>{const f=[...(e.clipboardData?.files||[])];if(f.length){e.preventDefault();addFiles(f)}};
+$("text").onkeydown=e=>{if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)&&!$("save").disabled)save()};
+$("save").onclick=save;$("push").onclick=flush;$("q").oninput=list;$("filter").onchange=list;
+addEventListener("online",flush);
+let last=Date.now();document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&Date.now()-last>60000){last=Date.now();flush().then(refresh)}});
+
+{const s=get(KEY,null);if(s){d={text:s.text||"",note:s.note||"",kind:KIND[s.kind]?s.kind:"topic",fmt:s.fmt||""};manual=!!s.manual&&!!(d.text||d.note);$("text").value=d.text;$("note").value=d.note}}
+if(location.hash==="#ref"){d.kind="ref";manual=true}
+form();list();status();
+(async()=>{try{await boxLoad()}catch{}status();list();if(!conf.key||!conf.api){openSetup();return}await flush();await refresh()})();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body></html>

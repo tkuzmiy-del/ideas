@@ -76,10 +76,10 @@ async function save(b: any) {
   if (Array.from(name).length > 110) name = Array.from(name).slice(0, 107).join("").trimEnd() + "…";
   if (kind === "ref") name = "[реф] " + name;
 
-  if (b.retry) { // після обриву зв'язку: чи не записалося воно минулого разу
-    const since = Date.now() - 3 * 86400000;
+  if (Number(b.retry) > 0) { // час першої спроби: чи не записалося воно тоді. Notion округлює час до хвилини
+    const since = Number(b.retry) - 60000;
     // deno-lint-ignore no-explicit-any
-    const twin = (await recent(50)).results.find((p: any) => titleOf(p) === name && (p.properties?.URL?.url ?? "") === (links[0] ?? "") && Date.parse(p.created_time) > since);
+    const twin = (await recent(50)).results.find((p: any) => titleOf(p) === name && (p.properties?.URL?.url ?? "") === (links[0] ?? "") && Date.parse(p.created_time) >= since);
     if (twin) return { url: twin.url, title: name, existed: true };
   }
 

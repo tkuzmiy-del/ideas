@@ -202,14 +202,14 @@ async function flush(){
   for(const x of [...box].reverse()){
     if(x.id===editId)continue;
     try{
-      if(!x.tried)await boxPut({...x,tried:1});
-      const r=await call("POST",{text:x.text,note:x.note,kind:x.kind,fmt:x.fmt,images:x.images,retry:!!x.tried});
+      const first=x.tried||0;if(!first)await boxPut({...x,tried:Date.now()});
+      const r=await call("POST",{text:x.text,note:x.note,kind:x.kind,fmt:x.fmt,images:x.images,retry:first});
       await boxDel(x.id);
       rows=[{id:r.url,title:r.title,url:r.url,link:links(x.text)[0]||"",fmt:FMT[x.fmt]||"",at:new Date().toISOString()},...rows];put(SEEN,rows.slice(0,60));
       if($("msg").textContent==="Збережено")say("Збережено в Notion");
     }catch(e){notice=e.message||"Не вдалося відправити.";
       if(e.code==="key")openSetup(e.message);
-      if(["bad_image","big_image","many_images","notion_error","empty"].includes(e.code)){await boxPut({...x,tried:1,err:e.message});continue}
+      if(["bad_image","big_image","many_images","notion_error","empty"].includes(e.code)){await boxPut({...x,tried:first||Date.now(),err:e.message});continue}
       break}
   }
   await boxLoad();sending=false;status();list();

@@ -13,4 +13,4 @@
 Перевірка JWT для функції вимкнена, бо вона сама перевіряє `IDEAS_APP_KEY`.
 
 ## Запит для швидкої команди
-`POST https://<проєкт>.supabase.co/functions/v1/ideas`, заголовок `x-app-key`, тіло JSON: `text` (обов'язково), `note`, `kind` (`topic` / `ref` / `both`), `fmt` (`reel` / `car` / `tg` / `st`).
+`POST https://ytaeapoiclsusiyzzvdz.supabase.co/functions/v1/ideas`, заголовок `x-app-key`, тіло JSON: `text` (обов'язково), `note`, `kind` (`topic` / `ref` / `both`), `fmt` (`reel` / `car` / `tg` / `st`).
